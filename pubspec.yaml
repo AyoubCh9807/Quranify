@@ -1,0 +1,34 @@
+name: quran_game
+description: A Quran learning game in Flutter
+version: 0.0.1
+publish_to: "none"
+
+environment:
+  sdk: ">=3.11.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  audioplayers: ^6.5.1
+  hive: ^2.2.3
+  flame: ^1.3.1
+  http: ^1.1.0
+  time: ^2.1.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+
+# 👇 THIS is where fonts go (root level, not inside dependencies)
+flutter:
+  fonts:
+    - family: QuranFont
+      fonts:
+        - asset: assets/fonts/amiri_quran.ttf
+    - family: PlusJakarta
+      fonts:
+        - asset: assets/fonts/plus_jakarta_sans.ttf
+    - family: Lexend
+      fonts:
+        - asset: assets/fonts/lexend.ttf
