@@ -18,10 +18,14 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_launcher_icons: ^0.12.0
   flutter_lints: ^2.0.0
 
 # 👇 THIS is where fonts go (root level, not inside dependencies)
 flutter:
+  uses-material-design: true
+  assets: 
+    - lib/data/surahs.json
   fonts:
     - family: QuranFont
       fonts:
@@ -32,3 +36,8 @@ flutter:
     - family: Lexend
       fonts:
         - asset: assets/fonts/lexend.ttf
+
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon.png"

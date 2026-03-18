@@ -1,3 +1,4 @@
+import "package:flutter/services.dart";
 import "package:http/http.dart" as http;
 import "dart:convert";
 import "dart:math";
@@ -31,26 +32,21 @@ class Surah {
       decoded["totalAyah"] ?? 0,
       decoded["surahNo"] ?? 0,
     );
+
   }
 
   static Future<List<Surah>> fetchSurahs() async {
-    final url = Uri.parse("https://quranapi.pages.dev/api/surah.json");
-    final response = await http.get(url);
-    if (response.statusCode == 200) {
-      String data = response.body;
-      List<dynamic> decodedList = jsonDecode(data);
-      dynamic new_surahs = decodedList
-          .map((item) => Surah.fromJson(item))
-          .toList();
-      int l = new_surahs.length;
-      for (int i = 0; i < l; i++) {
-        Surah surah = new_surahs[i];
-        String name = surah.surahNameArabic;
-        surah.surahNo = i + 1;
-      }
-      return new_surahs;
+    final String data = await rootBundle.loadString("lib/data/surahs.json");
+    List<dynamic> decodedList = jsonDecode(data);
+    List<Surah> surahs = decodedList
+    .map((item) => Surah.fromJson(item))
+    .toList();
+
+    for(int i = 0; i < surahs.length; i++) {
+      surahs[i].surahNo = i + 1;
     }
-    return [];
+
+    return surahs;
   }
 
   static Future<List<String>> fetchChapter(Surah surah, [opt = "arabic1"]) async {
